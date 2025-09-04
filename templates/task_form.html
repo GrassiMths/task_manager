@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">{{ 'Editar Tarefa' if task else 'Nova Tarefa' }}</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('edit_task', task_id=task.id) if task else url_for('new_task') }}">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Título *</label>
+                        <input type="text" class="form-control" id="title" name="title" value="{{ task.title if task }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Descrição</label>
+                        <textarea class="form-control" id="description" name="description" rows="3">{{ task.description if task }}</textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="status" class="form-label">Status</label>
+                        <select class="form-select" id="status" name="status">
+                            <option value="pendente" {{ 'selected' if task and task.status == 'pendente' }}>Pendente</option>
+                            <option value="em_andamento" {{ 'selected' if task and task.status == 'em_andamento' }}>Em Andamento</option>
+                            <option value="concluida" {{ 'selected' if task and task.status == 'concluida' }}>Concluída</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="assigned_to" class="form-label">Atribuir a</label>
+                        <select class="form-select" id="assigned_to" name="assigned_to">
+                            <option value="">Ninguém</option>
+                            {% for user in users %}
+                            <option value="{{ user.id }}" {{ 'selected' if task and task.assigned_to_id == user.id }}>
+                                {{ user.username }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('tasks') }}" class="btn btn-secondary me-md-2">Cancelar</a>
+                        <button type="submit" class="btn btn-primary">{{ 'Atualizar' if task else 'Criar' }}</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
